@@ -1,6 +1,5 @@
 import FocusCore
 import SwiftUI
-import UniformTypeIdentifiers
 
 enum SettingsTab: String, CaseIterable { case general, shortcuts, apps }
 
@@ -101,7 +100,7 @@ struct SettingsView: View {
                             .accessibilityLabel("Remove \(app.name)")
                     }
                 }
-                Button("Add App…", action: addApp)
+                Button("Add App…", action: store.chooseExcludedApps)
             } header: {
                 Text("Don’t dim while using")
             } footer: {
@@ -109,19 +108,6 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-    }
-
-    private func addApp() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.application]
-        panel.allowsMultipleSelection = true
-        panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = "Add"
-        guard panel.runModal() == .OK else { return }
-        for url in panel.urls {
-            guard let id = Bundle(url: url)?.bundleIdentifier else { continue }
-            store.setExcluded(true, bundleID: id, name: FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: ""))
-        }
     }
 }
 

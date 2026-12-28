@@ -4,16 +4,17 @@
 # saved with `xcrun notarytool store-credentials`. Notarizing needs full Xcode.
 set -e
 cd "${0:h}/.."
-export VERSION=${VERSION:-1.0} SIGN_IDENTITY=${SIGN_IDENTITY:--}
-dmg="build/Focus-$VERSION.dmg"
+export VERSION=${VERSION:-1.1} SIGN_IDENTITY=${SIGN_IDENTITY:--}
+name="Focus${VARIANT:+ $VARIANT}"
+dmg="build/Focus${VARIANT:+-$VARIANT}-$VERSION.dmg"
 if [[ -n $NOTARY_PROFILE && $SIGN_IDENTITY == "-" ]]; then echo "NOTARY_PROFILE needs SIGN_IDENTITY"; exit 1; fi
 
 scripts/build.sh --universal
 staging=$(mktemp -d)
 trap 'rm -rf "$staging"' EXIT
-ditto build/Focus.app "$staging/Focus.app"
+ditto "build/$name.app" "$staging/$name.app"
 ln -s /Applications "$staging/Applications"
-hdiutil create -volname Focus -srcfolder "$staging" -fs HFS+ -format UDZO -ov "$dmg"
+hdiutil create -volname "$name" -srcfolder "$staging" -fs HFS+ -format UDZO -ov "$dmg"
 
 if [[ $SIGN_IDENTITY != "-" ]]; then codesign --force --timestamp -s "$SIGN_IDENTITY" "$dmg"; fi
 if [[ -n $NOTARY_PROFILE ]]; then

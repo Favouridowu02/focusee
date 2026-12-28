@@ -15,6 +15,11 @@ final class DisplayOverlay: NSObject {
 
     var windowIDs: [UInt32] { [front, back].filter { $0.windowNumber > 0 }.map { UInt32($0.windowNumber) } }
 
+    /// True if the overlay should be showing but macOS is keeping it off this Space, as it does in full screen.
+    func isKeptOut(of stack: [WindowInfo]) -> Bool {
+        anchor != nil && fade.target > 0 && !stack.contains { $0.id == UInt32(max(front.windowNumber, 0)) }
+    }
+
     init(screen: NSScreen) {
         self.screen = screen
         super.init()

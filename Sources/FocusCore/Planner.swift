@@ -54,7 +54,7 @@ public struct DisplayPlan: Equatable, Sendable {
 }
 
 public struct Plan: Equatable, Sendable {
-    public enum Reason: String, Sendable { case off, lifted, excluded, desktop, noWindow, dimming }
+    public enum Reason: String, Sendable { case off, lifted, excluded, desktop, noWindow, fullScreen, dimming }
     public var reason: Reason
     /// False while an app switch looks unfinished: the app is active but its window is not in front yet.
     public var isSettled: Bool
@@ -102,7 +102,8 @@ public enum Planner {
                 result[d.id] = .clear
             }
         }
-        return Plan(reason: .dimming, isSettled: inFront, displays: result)
+        let nothingToDim = result.values.allSatisfy { $0.anchor == nil }
+        return Plan(reason: nothingToDim ? .fullScreen : .dimming, isSettled: inFront, displays: result)
     }
 
     /// Frames of the window and the ones from the same app stacked directly around it.

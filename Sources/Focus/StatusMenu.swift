@@ -1,8 +1,12 @@
 import AppKit
 import FocusCore
 
+/// The menu bar item: a menu in version A, a panel in version B.
 @MainActor
-final class StatusMenu: NSObject, NSMenuDelegate {
+protocol StatusControl: AnyObject { func updateIcon() }
+
+@MainActor
+final class StatusMenu: NSObject, NSMenuDelegate, StatusControl {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let store: SettingsStore
     private let openSettings: () -> Void
@@ -30,6 +34,11 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         settings.target = self
         menu.items = [toggleItem, sliderItem, .separator(), excludeItem, .separator(), settings,
                       NSMenuItem(title: "Quit Focus", action: #selector(NSApplication.terminate), keyEquivalent: "q")]
+        if Variant.isTest {
+            let results = NSMenuItem(title: "Copy Test Results", action: #selector(copyResults), keyEquivalent: "")
+            results.target = self
+            menu.insertItem(results, at: menu.items.count - 1)
+        }
         item.menu = menu
         updateIcon()
     }
@@ -39,6 +48,9 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         item.button?.image = Self.icon(on: on)
         item.button?.setAccessibilityLabel(on ? "Focus, dimming on" : "Focus, dimming off")
     }
+
+    func menuWillOpen(_ menu: NSMenu) { store.count(.controlsOpened) }
+    @objc private func copyResults() { store.copyResults() }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         toggleItem.title = store.settings.isEnabled ? "Turn Dimming Off" : "Turn Dimming On"
@@ -83,7 +95,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     }
 
     /// A bright window in front of a shaded one; both are outlines when off.
-    private static func icon(on: Bool) -> NSImage {
+    static func icon(on: Bool) -> NSImage {
         let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
             NSColor.black.set()
             let back = NSBezierPath(roundedRect: NSRect(x: 6.5, y: 6.5, width: 10, height: 8), xRadius: 2, yRadius: 2)

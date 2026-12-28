@@ -43,8 +43,7 @@ func secondsSinceInput() -> Double { CGEventSource.secondsSinceLastEventType(.co
 func group(_ name: String, _ body: () -> Void) {
     if let only = ProcessInfo.processInfo.environment["ONLY"], !name.contains(only) { return }
     for _ in 0..<2 {
-        let waitStart = CACurrentMediaTime()
-        while secondsSinceInput() < 4 && CACurrentMediaTime() - waitStart < 20 { spin(0.25) }
+        guard waitForQuiet() else { break }
         let start = CACurrentMediaTime(), before = failures
         lines = []
         for i in 0..<2 { send(i, "reset"); open(urls[i]); spin(0.6) }
@@ -74,7 +73,17 @@ func wait(_ limit: Double, _ condition: () -> Bool) -> Double? {
 }
 func ms(_ v: Double?) -> String { v.map { String(format: "%.0f ms", $0) } ?? "timed out" }
 
-for u in urls { open(u); spin(1) }
+/// Waits up to a minute in total for nobody to be using the Mac, so checks don't take focus from them.
+var patience = 60.0
+func waitForQuiet() -> Bool {
+    while secondsSinceInput() < 4 || CGDisplayIsAsleep(CGMainDisplayID()) != 0 {
+        if patience <= 0 { return false }
+        spin(0.25); patience -= 0.25
+    }
+    return true
+}
+guard waitForQuiet() else { print("UNTESTED everything: the Mac was in use or its display was off"); exit(3) }
+for u in urls { open(u); wait(10) { pid(Bundle(url: u)!.bundleIdentifier!) != nil }; spin(1) }
 let pids = ids.map { pid($0)! }
 
 if args[1] == "excluded" {

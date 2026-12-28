@@ -26,6 +26,27 @@ public struct Shortcut: Codable, Equatable, Sendable {
     public func sameKeys(as other: Shortcut) -> Bool { keyCode == other.keyCode && modifiers == other.modifiers }
 }
 
+extension Shortcut {
+    /// "Control + Option + Command + F", for people who don't know the symbols.
+    public var spelledOut: String {
+        let names: [(UInt32, Character, String)] = [(0x1000, "⌃", "Control"), (0x0800, "⌥", "Option"), (0x0200, "⇧", "Shift"), (0x0100, "⌘", "Command")]
+        let keys = ["↑": "Up Arrow", "↓": "Down Arrow", "←": "Left Arrow", "→": "Right Arrow", "↩": "Return", "⇥": "Tab", "⎋": "Esc",
+                    "⌫": "Delete", "⌦": "Forward Delete", "↖": "Home", "↘": "End", "⇞": "Page Up", "⇟": "Page Down", "⌤": "Enter"]
+        let used = names.filter { modifiers & $0.0 != 0 }
+        let key = String(label.drop { c in used.contains { $0.1 == c } })
+        return (used.map(\.2) + [keys[key] ?? key]).joined(separator: " + ")
+    }
+}
+
+/// Named speeds for the change between windows.
+public enum FadeSpeed: String, CaseIterable, Sendable {
+    case instant = "Instant", quick = "Quick", smooth = "Smooth", slow = "Slow"
+    public var duration: Double { switch self { case .instant: 0; case .quick: 0.12; case .smooth: 0.25; case .slow: 0.6 } }
+    public init(duration: Double) {
+        self = Self.allCases.min { abs($0.duration - duration) < abs($1.duration - duration) }!
+    }
+}
+
 public enum ShortcutAction: UInt32, CaseIterable, Sendable { case toggle = 1, increase, decrease }
 
 public struct Shortcuts: Codable, Equatable, Sendable {

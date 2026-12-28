@@ -7,7 +7,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var store: SettingsStore!
     private var engine: DimmingEngine!
     private var hotkeys: HotkeyCenter!
-    private var menu: StatusMenu!
+    private var menu: StatusControl!
+    private let hud = MessageHUD()
     private var windows: [String: NSWindow] = [:]
     private var appearanceObservation: NSKeyValueObservation?
     private var registered: Shortcuts?
@@ -20,12 +21,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSApp.terminate(nil)
             return
         }
+        if LaunchOptions.testSettings == nil { Variant.quitOtherCopies() }
         NSApp.mainMenu = Self.mainMenu()
         engine = DimmingEngine()
         hotkeys = HotkeyCenter()
-        menu = StatusMenu(store: store) { [weak self] in self?.showSettings() }
-
-        hotkeys.onPress = { [weak self] in self?.store.perform($0) }
+        store.startCounting()
+        let openSettings = { [weak self] in self?.store.count(.settingsOpened); self?.showSettings() ?? () }
+        switch Variant.current {
+        case .a:
+            menu = StatusMenu(store: store, openSettings: openSettings)
+            hotkeys.onPress = { [weak self] in self?.store.perform($0) }
+        case .b:
+            menu = StatusPanel(store: store, refresh: { [weak self] in self?.engine.refresh() }, openSettings: openSettings)
+            hotkeys.onPress = { [weak self] in self?.performWithMessage($0) }
+        }
+        engine.onStatus = { [weak self] in self?.store.update(reason: $0, app: $1) }
         engine.onAccessibilityChange = { [weak self] in self?.store.update(hasAccessibility: $0) }
         store.onChange = { [weak self] in self?.settingsChanged() }
         store.onRecording = { [weak self] recording in self?.setRecording(recording) }
@@ -36,6 +46,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         settingsChanged()
         if store.needsOnboarding { showOnboarding() }
+        if LaunchOptions.exercises, let panel = menu as? StatusPanel {
+            for (delay, step) in [(2.0, { panel.toggle() }), (3.5, { panel.toggle() }),
+                                  (4.5, { self.performWithMessage(.toggle) }), (7.0, { self.performWithMessage(.toggle) })] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: { step() })
+            }
+        }
     }
 
     /// Opening the app again while it runs shows settings, in case the menu bar icon is hidden.
@@ -45,11 +61,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func settingsChanged() {
-        engine.update(settings: store.settings, isDark: store.isDark)
+        engine.update(settings: store.effectiveSettings, isDark: store.isDark)
         menu.updateIcon()
         if registered != store.settings.shortcuts {
             registered = store.settings.shortcuts
             store.update(failedShortcuts: hotkeys.register(registered))
+        }
+    }
+
+    /// Version B: a shortcut always shows what it did, and changing the strength turns dimming on.
+    private func performWithMessage(_ action: ShortcutAction) {
+        switch action {
+        case .toggle:
+            store.setDimming(!store.isDimmingWanted)
+        case .increase, .decrease:
+            if !store.isDimmingWanted { store.setDimming(true) }
+            store.perform(action)
+        }
+        if store.isDimmingWanted {
+            let percent = store.intensity.formatted(.percent.precision(.fractionLength(0)))
+            hud.show(action == .toggle ? "Dimming on" : "Strength \(percent)", level: store.intensity)
+        } else {
+            hud.show("Dimming off", level: nil)
         }
     }
 
@@ -59,20 +92,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showSettings() {
         store.refreshLoginStatus()
-        show("settings", title: "Focus Settings") { SettingsView(store: store) }
+        if Variant.current == .a {
+            show("settings", title: "Focus Settings") { SettingsView(store: store) }
+        } else {
+            present(windows["settings"] ?? PreferencesPage.makeWindow(store: store) { [weak self] in self?.showOnboarding() }, id: "settings")
+        }
     }
 
     private func showOnboarding() {
         show("onboarding", title: "Welcome to Focus") {
-            OnboardingView(store: store) { [weak self] in
+            let done = { [weak self] in
                 self?.store.finishOnboarding()
-                self?.windows["onboarding"]?.close()
+                self?.windows.removeValue(forKey: "onboarding")?.close()
+                // Show where Focus lives, since it has no Dock icon.
+                (self?.menu as? StatusPanel)?.open()
             }
+            if Variant.current == .a { OnboardingView(store: store, done: done) } else { WelcomeView(store: store, done: done) }
         }
     }
 
     private func show<V: View>(_ id: String, title: String, @ViewBuilder content: () -> V) {
-        let window = windows[id] ?? Self.makeWindow(title: title, content: content())
+        present(windows[id] ?? Self.makeWindow(title: title, content: content()), id: id)
+    }
+
+    private func present(_ window: NSWindow, id: String) {
         windows[id] = window
         if !window.isVisible { window.center() }
         NSApp.activate(ignoringOtherApps: true)
@@ -99,10 +142,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func render(to directory: URL) {
+        store.update(reason: .dimming, app: .current)
         store.setExcluded(true, bundleID: "com.apple.QuickTimePlayerX", name: "QuickTime Player")
         let pages: [(String, NSWindow)] = SettingsTab.allCases.map {
             ("settings-\($0.rawValue)", Self.makeWindow(title: "", content: SettingsView(store: store, tab: $0)))
-        } + [("onboarding", Self.makeWindow(title: "", content: OnboardingView(store: store) {}))]
+        } + [("onboarding", Self.makeWindow(title: "", content: OnboardingView(store: store) {})),
+             ("welcome-1", Self.makeWindow(title: "", content: WelcomeView(store: store) {})),
+             ("welcome-2", Self.makeWindow(title: "", content: WelcomeView(store: store, step: 2) {})),
+        ] + PreferencesPage.allCases.map { ("preferences-\($0.rawValue.lowercased())", PreferencesPage.makeWindow(store: store, page: $0) {}) } + [
+             ("panel", Self.makeWindow(title: "", content: PanelView(store: store, openSettings: {}, close: {}))),
+             ("message", Self.makeWindow(title: "", content: MessageView(text: "Strength 50%", level: 0.5).padding(20)))]
         for (_, window) in pages { window.setFrameOrigin(NSPoint(x: -5000, y: -5000)); window.orderBack(nil) }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             for (name, window) in pages {

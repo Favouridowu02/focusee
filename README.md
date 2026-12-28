@@ -4,7 +4,7 @@
 
 A macOS menu bar app that dims everything behind the window you're using. Requires macOS 14 or later, on Apple silicon or Intel.
 
-<img src="docs/settings.png" width="420" alt="Focus settings: dimming strength for Light and Dark Mode, fade, displays and login options">
+<img src="docs/settings.png" width="420" alt="Focus settings: Gentle, Medium and Strong dimming, with a slider each for Light Mode and Dark Mode">
 
 ## Features
 
@@ -13,7 +13,8 @@ A macOS menu bar app that dims everything behind the window you're using. Requir
 - Global shortcuts: ⌃⌥⌘F turns dimming on or off, ⌃⌥⌘↑ and ⌃⌥⌘↓ change the strength
 - Hold Fn to lift dimming for a moment
 - Several displays: one bright window overall, or one on each display
-- Apps that are never dimmed around
+- Apps that turn dimming off while you use them
+- A menu bar panel that says what Focus is doing, with a pause for 15 minutes or an hour
 - No account, no analytics, no network access
 
 ## Install
@@ -31,7 +32,7 @@ scripts/build.sh
 open build/Focus.app
 ```
 
-`scripts/build.sh --universal` builds for Apple silicon and Intel. `scripts/dmg.sh` does the same and packs it into `build/Focus-1.0.dmg`; the script explains how to sign and notarize a public release. Set `SIGN_IDENTITY` to sign with a Developer ID and `VERSION` to set the version. The bundle identifier is at the top of the script.
+`scripts/build.sh --universal` builds for Apple silicon and Intel. `scripts/dmg.sh` does the same and packs it into `build/Focus-1.1.dmg`; the script explains how to sign and notarize a public release. Set `SIGN_IDENTITY` to sign with a Developer ID and `VERSION` to set the version. The bundle identifier is at the top of the script.
 
 Quit HazeOver and similar apps first, or both will dim the screen.
 
@@ -51,6 +52,10 @@ Builds are ad hoc signed by default, so macOS treats each rebuild as a new app a
 
 - `scripts/test.sh` runs the unit tests.
 - `scripts/build.sh --test-apps && scripts/verify.sh` checks the real app from outside. It takes over window focus, waits until nobody is using the Mac, and reports `UNTESTED` if it keeps getting interrupted.
+
+## A/B test
+
+Version B is the interface in normal builds. A is the original from version 1.0. `scripts/ab.sh` builds both, with local usage counts, to compare them. See [docs/ab-test.md](docs/ab-test.md).
 
 ## Known limitations
 

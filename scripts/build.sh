@@ -1,9 +1,12 @@
 #!/bin/zsh
 # Builds build/Focus.app. Options: --universal (Apple silicon and Intel), --test-apps (for verify.sh)
-# Environment: SIGN_IDENTITY (default "-", ad hoc), VERSION (default 1.0)
+# VARIANT=A or B builds "Focus A.app" or "Focus B.app" for the A/B test instead (see docs/ab-test.md)
+# Environment: SIGN_IDENTITY (default "-", ad hoc), VERSION (default 1.1)
 set -e
 cd "${0:h}/.."
-id=com.indiehacked.focus; version=${VERSION:-1.0}; identity=${SIGN_IDENTITY:--}
+id=com.indiehacked.focus; version=${VERSION:-1.1}; identity=${SIGN_IDENTITY:--}
+name=Focus; variant=$VARIANT
+if [[ -n $variant ]]; then name="Focus $variant"; id=$id.${variant:l}; fi
 mkdir -p build
 
 if [[ " $* " == *" --universal "* ]]; then
@@ -36,13 +39,14 @@ bundle() { # name, binary, identifier, menu bar only
 <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>LSUIElement</key><$4/>
+${variant:+<key>FocusVariant</key><string>$variant</string>}
 </dict></plist>
 P
-  [[ $1 == Focus ]] && cp Resources/AppIcon.icns "$app/Contents/Resources/"
+  [[ $1 == Focus* ]] && cp Resources/AppIcon.icns "$app/Contents/Resources/"
   local stamp=(); [[ $identity == "-" ]] || stamp=(--timestamp) # notarizing requires a timestamp
   codesign --force --options runtime $stamp -s "$identity" "$app"
 }
-bundle Focus $binary $id true
+bundle "$name" $binary $id true
 
 if [[ " $* " == *" --test-apps "* ]]; then
   swift build -c release --product TestWindows
@@ -51,4 +55,4 @@ if [[ " $* " == *" --test-apps "* ]]; then
   bundle TestB .build/release/TestWindows local.focus.testB false
   cp .build/release/Probe build/Probe
 fi
-echo "Built build/Focus.app"
+echo "Built build/$name.app"

@@ -1,13 +1,16 @@
 #!/bin/zsh
 # Checks the real app with test windows. Takes over window focus while running, so it waits until nobody is using the Mac.
+# Set VARIANT=A or B to check an A/B test build.
 # Run scripts/build.sh --test-apps first. Usage: verify.sh [main|excluded|idle ...]
 cd "${0:h}/.."
 base='"lightIntensity":0.5,"darkIntensity":0.5,"fadeDuration":0.25'
-exe="$PWD/build/Focus.app/Contents/MacOS/Focus"
+name="Focus${VARIANT:+ $VARIANT}"
+exe="$PWD/build/$name.app/Contents/MacOS/$name"
+[[ -z $VARIANT ]] || export FOCUS_ID=com.indiehacked.focus.${VARIANT:l}
 if pgrep -f "$exe" >/dev/null; then echo "Quit Focus first."; exit 2; fi
 failed=0
 start() {
-  open -n -g build/Focus.app --args --test-settings "$1" $2; sleep 1
+  open -n -g "build/$name.app" --args --test-settings "$1" $2; sleep 1
   p=$(pgrep -f "$exe" | head -1)
   [[ -n $p ]] || { echo "Focus did not start"; exit 2 }
 }

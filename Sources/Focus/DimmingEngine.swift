@@ -9,6 +9,9 @@ final class DimmingEngine {
         set { tracker.onAccessibilityChange = newValue }
     }
 
+    /// Called when what the engine is doing may have changed.
+    var onStatus: ((Plan.Reason, NSRunningApplication?) -> Void)?
+
     private let tracker = FocusTracker()
     private var settings = FocusSettings()
     private var isDark = false
@@ -58,7 +61,7 @@ final class DimmingEngine {
         }
     }
 
-    private func refresh() {
+    func refresh() {
         let own = Set(overlays.values.flatMap(\.windowIDs))
         let stack = WindowServer.normalWindows()
         let front = NSWorkspace.shared.frontmostApplication
@@ -79,6 +82,8 @@ final class DimmingEngine {
             if now - unsettledSince! < Self.settleTime { return }
         }
 
+        let keptOut = plan.reason == .dimming && overlays.values.allSatisfy { $0.isKeptOut(of: stack) }
+        onStatus?(keptOut ? .fullScreen : plan.reason, front)
         let duration = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? 0 : settings.fadeDuration
         for (id, overlay) in overlays {
             overlay.apply(plan.displays[id] ?? .clear, stack: stack, own: own, display: displays[id]?.frame ?? .null, duration: duration)
