@@ -8,7 +8,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("One window at a time").font(.title.bold())
-                Text("Focus is on. The window you’re using stays bright and everything behind it dims.")
+                Text("Focusee is on. The window you’re using stays bright and everything behind it dims.")
                     .foregroundStyle(.secondary)
             }
             VStack(alignment: .leading, spacing: 10) {
@@ -19,7 +19,7 @@ struct OnboardingView: View {
             GroupBox {
                 VStack(alignment: .leading, spacing: 8) {
                     AccessibilityRow(store: store)
-                    Text("Focus uses this only to notice when the active window changes. It doesn’t read what you type or what’s in your windows, and nothing leaves your Mac.")
+                    Text("Focusee uses this only to notice when the active window changes. It doesn’t read what you type or what’s in your windows, and nothing leaves your Mac.")
                         .font(.callout).foregroundStyle(.secondary)
                 }
                 .padding(6)

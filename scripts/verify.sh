@@ -4,15 +4,15 @@
 # Run scripts/build.sh --test-apps first. Usage: verify.sh [main|excluded|idle ...]
 cd "${0:h}/.."
 base='"lightIntensity":0.5,"darkIntensity":0.5,"fadeDuration":0.25'
-name="Focus${VARIANT:+ $VARIANT}"
+name="Focusee${VARIANT:+ $VARIANT}"
 exe="$PWD/build/$name.app/Contents/MacOS/$name"
-[[ -z $VARIANT ]] || export FOCUS_ID=com.indiehacked.focus.${VARIANT:l}
-if pgrep -f "$exe" >/dev/null; then echo "Quit Focus first."; exit 2; fi
+[[ -z $VARIANT ]] || export FOCUS_ID=com.indiehacked.focusee.${VARIANT:l}
+if pgrep -f "$exe" >/dev/null; then echo "Quit Focusee first."; exit 2; fi
 failed=0
 start() {
   open -n -g "build/$name.app" --args --test-settings "$1" $2; sleep 1
   p=$(pgrep -f "$exe" | head -1)
-  [[ -n $p ]] || { echo "Focus did not start"; exit 2 }
+  [[ -n $p ]] || { echo "Focusee did not start"; exit 2 }
 }
 stop() { kill $p; sleep 0.3 }
 [[ $# -eq 0 ]] && set -- main excluded idle

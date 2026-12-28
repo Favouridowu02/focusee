@@ -1,5 +1,5 @@
 import AppKit
-import FocusCore
+import FocuseeCore
 import ServiceManagement
 import UniformTypeIdentifiers
 
@@ -177,7 +177,7 @@ final class SettingsStore: ObservableObject {
     func refreshLoginStatus() {
         let status = SMAppService.mainApp.status
         launchesAtLogin = status == .enabled
-        if status == .requiresApproval { loginError = "Allow Focus in System Settings › General › Login Items." }
+        if status == .requiresApproval { loginError = "Allow Focusee in System Settings › General › Login Items." }
     }
 
     /// Shows the system prompt the first time, and opens the right settings page.

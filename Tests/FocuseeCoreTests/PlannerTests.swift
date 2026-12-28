@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 import Testing
-@testable import FocusCore
+@testable import FocuseeCore
 
 private let main = DisplayInfo(id: 1, frame: CGRect(x: 0, y: 0, width: 1500, height: 1000))
 private let side = DisplayInfo(id: 2, frame: CGRect(x: 1500, y: 0, width: 1000, height: 1000))

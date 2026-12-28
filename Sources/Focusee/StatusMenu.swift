@@ -1,5 +1,5 @@
 import AppKit
-import FocusCore
+import FocuseeCore
 
 /// The menu bar item: a menu in version A, a panel in version B.
 @MainActor
@@ -33,7 +33,7 @@ final class StatusMenu: NSObject, NSMenuDelegate, StatusControl {
         let settings = NSMenuItem(title: "Settings…", action: #selector(showSettings), keyEquivalent: ",")
         settings.target = self
         menu.items = [toggleItem, sliderItem, .separator(), excludeItem, .separator(), settings,
-                      NSMenuItem(title: "Quit Focus", action: #selector(NSApplication.terminate), keyEquivalent: "q")]
+                      NSMenuItem(title: "Quit Focusee", action: #selector(NSApplication.terminate), keyEquivalent: "q")]
         if Variant.isTest {
             let results = NSMenuItem(title: "Copy Test Results", action: #selector(copyResults), keyEquivalent: "")
             results.target = self
@@ -46,7 +46,7 @@ final class StatusMenu: NSObject, NSMenuDelegate, StatusControl {
     func updateIcon() {
         let on = store.settings.isEnabled
         item.button?.image = Self.icon(on: on)
-        item.button?.setAccessibilityLabel(on ? "Focus, dimming on" : "Focus, dimming off")
+        item.button?.setAccessibilityLabel(on ? "Focusee, dimming on" : "Focusee, dimming off")
     }
 
     func menuWillOpen(_ menu: NSMenu) { store.count(.controlsOpened) }

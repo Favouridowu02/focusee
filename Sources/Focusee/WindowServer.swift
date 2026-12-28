@@ -1,5 +1,5 @@
 import AppKit
-import FocusCore
+import FocuseeCore
 
 /// Reads the window stack. Needs no permission: only window titles and contents are protected.
 enum WindowServer {

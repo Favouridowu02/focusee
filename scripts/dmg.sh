@@ -1,12 +1,12 @@
 #!/bin/zsh
-# Builds the universal app and packs it into build/Focus-VERSION.dmg.
+# Builds the universal app and packs it into build/Focusee-VERSION.dmg.
 # For public downloads set SIGN_IDENTITY ("Developer ID Application: ...") and NOTARY_PROFILE, a profile
 # saved with `xcrun notarytool store-credentials`. Notarizing needs full Xcode.
 set -e
 cd "${0:h}/.."
 export VERSION=${VERSION:-1.1} SIGN_IDENTITY=${SIGN_IDENTITY:--}
-name="Focus${VARIANT:+ $VARIANT}"
-dmg="build/Focus${VARIANT:+-$VARIANT}-$VERSION.dmg"
+name="Focusee${VARIANT:+ $VARIANT}"
+dmg="build/Focusee${VARIANT:+-$VARIANT}-$VERSION.dmg"
 if [[ -n $NOTARY_PROFILE && $SIGN_IDENTITY == "-" ]]; then echo "NOTARY_PROFILE needs SIGN_IDENTITY"; exit 1; fi
 
 scripts/build.sh --universal

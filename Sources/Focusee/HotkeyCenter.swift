@@ -1,5 +1,5 @@
 import Carbon.HIToolbox
-import FocusCore
+import FocuseeCore
 
 /// Global shortcuts. This Carbon API is the supported way to register them without any permission.
 @MainActor

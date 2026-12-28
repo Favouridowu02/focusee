@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Focus: dim everything but the window you’re in</title>
-<meta name="description" content="A Mac menu bar app that keeps your active window bright and darkens everything behind it. No permissions required, no account, no network access.">
-<meta property="og:title" content="Focus for Mac">
-<meta property="og:description" content="Dim everything but the window you’re in.">
+<title>Focusee: dim everything but the window you’re using</title>
+<meta name="description" content="Focusee is a Mac menu bar app that keeps the window you’re using bright and darkens everything behind it. No account, no tracking.">
+<meta property="og:title" content="Focusee for Mac">
+<meta property="og:description" content="Dim everything but the window you’re using.">
 <meta name="theme-color" content="#12292c">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
@@ -14,91 +14,152 @@
 </head>
 <body>
 
-<header class="desktop" id="top">
-  <nav class="menubar" aria-label="Main">
-    <a class="brand" href="#top">Focus</a>
-    <a href="#displays">Displays</a>
-    <a href="#settings">Settings</a>
-    <a href="#questions">Questions</a>
-    <a class="end" href="#download">Download</a>
-  </nav>
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#start"><img src="icon.png" width="28" height="28" alt="">Focusee</a>
+  <a class="link" href="#demo">See it work</a>
+  <a class="link" href="#settings">Settings</a>
+  <a class="link" href="#questions">Questions</a>
+  <a class="button small-button" href="Focusee.dmg" download>Download</a>
+</nav>
 
-  <div class="stage" id="stage">
-    <section class="win doc" data-name="Draft">
-      <button class="bar" type="button" aria-label="Bring Draft to the front"><i></i>Draft</button>
-      <div class="body">
-        <p class="doc-title">Spring launch plan</p>
-        <p>Ship the beta to the first fifty people on the list. Read every reply before changing anything.</p>
-        <p>Then write the announcement. One page, no adjectives.</p>
-        <p>Open question: do we show the price on day one?</p>
-      </div>
-    </section>
-
-    <section class="win player" data-name="Music">
-      <button class="bar" type="button" aria-label="Bring Music to the front"><i></i>Music</button>
-      <div class="body">
-        <span class="art"></span>
-        <div><b>Slow Harbour</b><span>Track 4 of 11</span><span class="progress"></span></div>
-      </div>
-    </section>
-
-    <section class="win calendar" data-name="Calendar">
-      <button class="bar" type="button" aria-label="Bring Calendar to the front"><i></i>Calendar</button>
-      <div class="body">
-        <div><b>Mon</b><span class="e1">Standup</span><span class="e2 tall">Design review</span></div>
-        <div><b>Tue</b><span class="e3 tall">Interviews</span><span class="e1">1:1 Priya</span></div>
-        <div><b>Wed</b><span class="e1">Standup</span><span class="e4">Dentist</span></div>
-        <div><b>Thu</b><span class="e2">Budget</span><span class="e3 tall">Workshop</span></div>
-      </div>
-    </section>
-
-    <section class="win chat" data-name="Team chat">
-      <button class="bar" type="button" aria-label="Bring Team chat to the front"><i></i>Team chat</button>
-      <ul class="body">
-        <li><span class="dot a"></span><span><b>Marcus</b>did you see my last message?</span><em>4</em></li>
-        <li><span class="dot b"></span><span><b>#random</b>ok but look at this dog</span><em>27</em></li>
-        <li><span class="dot c"></span><span><b>Ines</b>quick question when you’re free</span><em>1</em></li>
-        <li><span class="dot d"></span><span><b>#launch</b>new comment on the draft</span><em>9</em></li>
-      </ul>
-    </section>
-
-    <section class="win main" data-name="Focus">
-      <button class="bar" type="button" aria-label="Bring Focus to the front"><i></i>Focus</button>
-      <div class="body">
-        <h1>Dim everything but the window you’re in.</h1>
-        <p>Focus is a Mac menu bar app. It keeps your active window bright, darkens the rest, and follows you as you switch.</p>
-        <a class="button" href="Focus.dmg" download>Download for Mac</a>
-        <p class="small">macOS 14 or later, Apple silicon and Intel</p>
-        <p class="hint">Try it: click any window behind this one.</p>
-      </div>
-    </section>
-
-    <div class="shade" aria-hidden="true"></div>
-    <div class="shade" aria-hidden="true"></div>
-
-    <div class="menu" role="group" aria-label="Demo controls">
-      <button type="button" id="toggle">Turn Dimming Off</button>
-      <label for="strength"><span>Dimming</span><output id="value" for="strength">50%</output></label>
-      <input type="range" id="strength" min="0" max="100" value="50">
-      <button type="button" id="lift">Hold to see everything</button>
-    </div>
+<header class="hero wallpaper" id="start">
+  <div class="ghosts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hero-text">
+    <span class="lights" aria-hidden="true"></span>
+    <img src="icon.png" width="128" height="128" alt="">
+    <h1>Focusee</h1>
+    <p class="tagline">Dim everything but the window you’re using.</p>
+    <p class="actions"><a class="button" href="Focusee.dmg" download>Download for Mac</a> <a class="quiet" href="#demo">See it work</a></p>
+    <p class="fine">macOS 14 or later, Apple silicon and Intel</p>
   </div>
 </header>
 
 <main>
-  <section class="intro">
-    <h2>You don’t have to close anything.</h2>
-    <p>Chat, calendar and that half-finished draft can all stay open. They just stop competing with the thing in front of you. When you need one, click it, and the light moves with you.</p>
+  <section class="demo" id="demo">
+    <div class="demo-head">
+      <div>
+        <h2>You’re writing. Everything else wants a word.</h2>
+        <p>This is a normal desk on a normal afternoon. Turn Focusee on, then click any window to work in it.</p>
+      </div>
+      <div class="switcher" role="group" aria-label="Compare">
+        <button type="button" data-on="false">Without</button>
+        <button type="button" data-on="true">With Focusee</button>
+      </div>
+    </div>
+
+    <div class="desk">
+      <div class="stage wallpaper" id="stage">
+        <section class="win inbox" data-name="Inbox">
+          <button class="bar" type="button" aria-label="Work in Inbox"><i></i>Inbox</button>
+          <ul class="body">
+            <li><b>Payroll</b><span>Your December payslip is ready</span></li>
+            <li><b>Dana Whitlock</b><span>Re: Re: Re: the logo, again</span></li>
+            <li><b>Flight alerts</b><span>Prices to Lisbon just changed</span></li>
+            <li><b>Book club</b><span>Who has actually finished it?</span></li>
+          </ul>
+        </section>
+
+        <section class="win player" data-name="Music">
+          <button class="bar" type="button" aria-label="Work in Music"><i></i>Music</button>
+          <div class="body">
+            <span class="art"></span>
+            <div><b>Slow Harbour</b><span>Track 4 of 11</span><span class="progress"></span></div>
+          </div>
+        </section>
+
+        <section class="win calendar" data-name="Calendar">
+          <button class="bar" type="button" aria-label="Work in Calendar"><i></i>Calendar</button>
+          <div class="body">
+            <div><b>Mon</b><span class="e1">Standup</span><span class="e2 tall">Design review</span></div>
+            <div><b>Tue</b><span class="e3 tall">Interviews</span><span class="e1">1:1 Priya</span></div>
+            <div><b>Wed</b><span class="e1">Standup</span><span class="e4">Dentist</span></div>
+            <div><b>Thu</b><span class="e2">Budget</span><span class="e3 tall">Workshop</span></div>
+          </div>
+        </section>
+
+        <section class="win chat" data-name="Team chat">
+          <button class="bar" type="button" aria-label="Work in Team chat"><i></i>Team chat</button>
+          <ul class="body">
+            <li><span class="dot a"></span><span><b>Marcus</b>did you see my last message?</span><em>4</em></li>
+            <li><span class="dot b"></span><span><b>#random</b>ok but look at this dog</span><em>27</em></li>
+            <li><span class="dot c"></span><span><b>Ines</b>quick question when you’re free</span><em>1</em></li>
+          </ul>
+        </section>
+
+        <section class="win draft" data-name="Draft">
+          <button class="bar" type="button" aria-label="Work in Draft"><i></i>Draft</button>
+          <div class="body">
+            <p class="doc-title">What I learned from closing the shop</p>
+            <p>We sold the last lamp on a Tuesday. A man came in to ask for directions, saw it in the window, and stayed for an hour.</p>
+            <p>I have been trying to write about that hour ever since<span class="caret"></span></p>
+          </div>
+        </section>
+
+        <div class="shade" aria-hidden="true"></div>
+        <div class="shade" aria-hidden="true"></div>
+      </div>
+
+      <div class="panel" role="group" aria-label="Focusee controls">
+        <div class="status">
+          <p><b id="title" aria-live="polite">Dimming is off</b><span id="detail">All your windows look normal.</span></p>
+          <button type="button" class="toggle" id="toggle" role="switch" aria-checked="false" aria-label="Dimming"></button>
+        </div>
+        <div class="presets" role="group" aria-label="Strength">
+          <button type="button" data-strength="20" style="--dim:.25"><i></i>Gentle</button>
+          <button type="button" data-strength="35" style="--dim:.4"><i></i>Medium</button>
+          <button type="button" data-strength="65" style="--dim:.7"><i></i>Strong</button>
+        </div>
+        <div class="slide"><input type="range" id="strength" min="0" max="100" value="65" aria-label="Dimming strength"><output id="value" for="strength">65%</output></div>
+        <button type="button" class="wide" id="lift">Hold to see everything</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div>
+      <h2>Nothing to close. Nothing to tidy.</h2>
+      <p>You keep windows open because you need them. Just not all at once.</p>
+      <p>Focusee leaves every window where it is and turns the light down on the ones you aren’t using. When you switch, the light moves with you. There’s no timer to start and no list of websites to block.</p>
+    </div>
+    <ul class="ticks">
+      <li>Follows you between apps and windows</li>
+      <li>Clicks go straight through to dimmed windows</li>
+      <li>Stays out of the way in full screen</li>
+      <li>Turns itself off for the apps you choose</li>
+      <li>Pauses for 15 minutes or an hour, then comes back</li>
+      <li>No account, no tracking, no internet needed</li>
+    </ul>
+  </section>
+
+  <section class="explain">
+    <div class="wallpaper frame">
+      <div class="panel" aria-live="polite">
+        <div class="status">
+          <p><b id="s-title">Keeping Safari bright</b><span id="s-detail">Everything behind it is darker.</span></p>
+          <span class="toggle" id="s-toggle" data-on="true" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>It tells you what it’s doing, and why</h2>
+      <p>Click the menu bar icon and the first line answers the question you came with. Try a few:</p>
+      <div class="states" role="group" aria-label="Situations">
+        <button type="button" data-state="working" aria-pressed="true">I’m using Safari</button>
+        <button type="button" data-state="full" aria-pressed="false">I’m in full screen</button>
+        <button type="button" data-state="paused" aria-pressed="false">I paused it</button>
+        <button type="button" data-state="excluded" aria-pressed="false">I’m editing video</button>
+        <button type="button" data-state="off" aria-pressed="false">I turned it off</button>
+      </div>
+    </div>
   </section>
 
   <section class="displays" id="displays">
     <div>
-      <h2>Two screens, two ways to work</h2>
-      <p>Darken the second screen completely, or keep one window bright on each so your reference stays readable.</p>
+      <h2>Two screens? You decide what stays bright.</h2>
       <fieldset>
-        <legend>With several displays</legend>
-        <label><input type="radio" name="mode" value="one" checked> Keep only the active window bright</label>
-        <label><input type="radio" name="mode" value="each"> Keep one window bright on each display</label>
+        <legend class="hidden">What stays bright</legend>
+        <label><input type="radio" name="mode" value="one" checked><span><b>Only the window I’m using</b>The other screen goes dark until you move to it.</span></label>
+        <label><input type="radio" name="mode" value="each"><span><b>One window on each screen</b>Keep notes or a reference readable while you work.</span></label>
       </fieldset>
     </div>
     <div class="screens" aria-hidden="true">
@@ -108,68 +169,72 @@
   </section>
 
   <section class="settings" id="settings">
-    <img src="settings.png" width="1040" height="1150" alt="Focus settings, with Gentle, Medium and Strong dimming and a slider each for Light Mode and Dark Mode">
     <div>
-      <h2>Set it once, then forget it</h2>
+      <h2>Settings that make sense the first time</h2>
       <dl>
-        <dt>Light and dark, separately</dt>
-        <dd>A dark desktop needs more dimming than a bright one, so each has its own strength.</dd>
-        <dt>Hold Fn to see everything</dt>
-        <dd>Dimming lifts while you hold the key. Handy for dragging a file from one window to another.</dd>
-        <dt>Leave some apps alone</dt>
-        <dd>Pick the apps Focus should ignore, such as video, design or presentation tools.</dd>
-        <dt>Your own shortcuts</dt>
-        <dd>Turn dimming on or off, or change its strength, without leaving the keyboard.</dd>
+        <dt>Choose by looking</dt>
+        <dd>Gentle, Medium and Strong are pictures, and your real windows change as you pick.</dd>
+        <dt>Different for light and dark</dt>
+        <dd>Set a strength for Light Mode and another for Dark Mode. Focusee marks the one in use.</dd>
+        <dt>Hold Fn to peek</dt>
+        <dd>Everything brightens while you hold the key. Handy when you drag a file between windows.</dd>
+        <dt>Shortcuts, spelled out</dt>
+        <dd>“Control + Option + Command + F”, not a row of symbols. Change any of them.</dd>
       </dl>
     </div>
+    <img src="settings.png" width="1040" height="1150" alt="Focusee settings, with Gentle, Medium and Strong dimming and a slider each for Light Mode and Dark Mode">
   </section>
 
   <section class="numbers">
-    <h2>Light on your Mac</h2>
+    <h2>You won’t notice it running</h2>
     <table>
       <tbody>
-        <tr><th scope="row">Time to follow you to another app</th><td>about 25 ms</td></tr>
-        <tr><th scope="row">Processor use when idle</th><td>about 0.3%</td></tr>
-        <tr><th scope="row">Memory</th><td>12 MB</td></tr>
-        <tr><th scope="row">Permissions required</th><td>None</td></tr>
-        <tr><th scope="row">Data sent anywhere</th><td>None</td></tr>
+        <tr><th scope="row">Following you to another app</th><td>usually under 50 ms</td></tr>
+        <tr><th scope="row">Processor use while you work</th><td>under 1%</td></tr>
+        <tr><th scope="row">Memory</th><td>20 to 40 MB</td></tr>
+        <tr><th scope="row">Permissions you have to give</th><td>None</td></tr>
+        <tr><th scope="row">Data that leaves your Mac</th><td>None</td></tr>
       </tbody>
     </table>
-    <p class="note">Measured on a MacBook Pro with M1 Pro, macOS 26.5.</p>
+    <p class="fine">Measured on a MacBook Pro with M1 Pro, macOS 26.5.</p>
   </section>
 
   <section class="questions" id="questions">
     <h2>Questions</h2>
     <details>
-      <summary>macOS says it can’t open Focus. What now?</summary>
-      <p>This version isn’t notarized by Apple yet, so macOS blocks it the first time. Try to open it once, then go to System Settings › Privacy &amp; Security and click Open Anyway.</p>
+      <summary>My Mac says it can’t open Focusee. What do I do?</summary>
+      <p>Apple hasn’t checked this version yet, so your Mac blocks it the first time. Try to open it once. Then go to System Settings, choose Privacy &amp; Security, and click Open Anyway.</p>
     </details>
     <details>
-      <summary>Why does it offer Accessibility access?</summary>
-      <p>It’s optional. With it, macOS tells Focus the moment you switch between two windows of the same app. Without it, that switch takes about a quarter of a second to show. Focus doesn’t read what you type or what’s in your windows.</p>
+      <summary>I opened it, but where is it?</summary>
+      <p>At the top of your screen, in the menu bar. Look for two small overlapping windows. If you have a lot of icons there, open Focusee again and its settings will appear.</p>
     </details>
     <details>
       <summary>Can I still click on dimmed windows?</summary>
-      <p>Yes. Clicks pass straight through the dimming, exactly as if it weren’t there.</p>
+      <p>Yes, just as you normally would. The window you click becomes the bright one.</p>
     </details>
     <details>
-      <summary>What happens in full screen?</summary>
-      <p>Nothing is dimmed in full screen or Split View. Dimming comes back when you return to your desktop.</p>
+      <summary>Why isn’t anything dimmed in full screen?</summary>
+      <p>One app is filling the screen, so there’s nothing behind it to dim. Split View works the same way. Dimming comes back on your desktop.</p>
     </details>
     <details>
-      <summary>Can I use it alongside another dimming app?</summary>
-      <p>Quit the other one first. Otherwise both will darken your screen.</p>
+      <summary>Why does it offer to “switch faster”?</summary>
+      <p>Without extra permission, Focusee notices a switch between two windows of the same app about a quarter of a second late. If you allow Accessibility, macOS tells it straight away. It’s optional, and Focusee never reads what you type.</p>
+    </details>
+    <details>
+      <summary>Can I use it with another dimming app?</summary>
+      <p>Quit the other one first, or both will darken your screen.</p>
     </details>
   </section>
 
-  <section class="download" id="download">
-    <img src="icon.png" width="112" height="112" alt="">
-    <h2>Give one window the light.</h2>
-    <a class="button" href="Focus.dmg" download>Download for Mac</a>
-    <p class="small">Open the file and drag Focus to Applications. Requires macOS 14 or later.</p>
+  <section class="download wallpaper" id="download">
+    <img src="icon.png" width="96" height="96" alt="">
+    <h2>Get back to the window that matters.</h2>
+    <a class="button" href="Focusee.dmg" download>Download for Mac</a>
+    <p class="fine">Open the file, then drag Focusee to Applications.</p>
   </section>
 </main>
 
-<footer><p>Focus for Mac. This page uses no cookies or analytics.</p></footer>
+<footer><p>Focusee for Mac, made by Favour Idowu</p><p>This page doesn’t use cookies or track you.</p></footer>
 </body>
 </html>

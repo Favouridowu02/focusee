@@ -1,6 +1,6 @@
 import Foundation
 
-/// What Focus is doing right now, in words. Used by the panel in version B.
+/// What Focusee is doing right now, in words. Used by the panel in version B.
 public struct Status: Equatable, Sendable {
     public var title: String
     public var detail: String

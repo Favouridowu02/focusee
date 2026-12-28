@@ -1,5 +1,5 @@
 import AppKit
-import FocusCore
+import FocuseeCore
 
 /// The pair of click-through overlays on one display. See `Crossfade` for how they work together.
 @MainActor

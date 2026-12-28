@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 import Testing
-@testable import FocusCore
+@testable import FocuseeCore
 
 @Suite struct StatusTests {
     private func status(_ r: Plan.Reason, paused: Date? = nil, other: String? = nil) -> Status {

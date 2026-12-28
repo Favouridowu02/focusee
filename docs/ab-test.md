@@ -5,7 +5,7 @@ Both versions dim in exactly the same way. Only the interface differs.
 | | A (version 1.0) | B (new) |
 |---|---|---|
 | Menu bar icon | Plain menu with a slider | Panel with an on/off switch, three named strengths and a slider |
-| What is Focus doing? | Icon only | Says it in words, for example "Resting in full screen", and warns if HazeOver is also open |
+| What is Focusee doing? | Icon only | Says it in words, for example "Resting in full screen", and warns if HazeOver is also open |
 | Shortcuts | Change happens silently | A short message confirms it |
 | Taking a break | Turn it off, and remember to turn it on again | Pause for 15 minutes or 1 hour |
 | First launch | One page of information | Choose a strength while watching it on your own screen |

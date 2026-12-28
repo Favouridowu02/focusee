@@ -43,13 +43,13 @@ struct WelcomeView: View {
     @ViewBuilder private var tips: some View {
         Text("Three things to know").font(.title.bold())
         VStack(alignment: .leading, spacing: 12) {
-            tip(Image(nsImage: StatusMenu.icon(on: true)), "Focus lives at the top of your screen", "Click this icon to adjust, pause or stop dimming.")
+            tip(Image(nsImage: StatusMenu.icon(on: true)), "Focusee lives at the top of your screen", "Click this icon to adjust, pause or stop dimming.")
             if let shortcut = store.settings.shortcuts.toggle {
                 tip(Image(systemName: "keyboard"), "Turn it on or off from the keyboard", "Press \(shortcut.spelledOut).")
             }
             tip(Image(systemName: "eye"), "Hold Fn to see everything", "Let go to dim again. Useful when you drag between windows.")
         }
-        Toggle("Open Focus when I log in to my Mac", isOn: Binding(get: { store.launchesAtLogin }, set: store.setLaunchesAtLogin))
+        Toggle("Open Focusee when I log in to my Mac", isOn: Binding(get: { store.launchesAtLogin }, set: store.setLaunchesAtLogin))
         FasterSwitchingRow(store: store)
         Spacer(minLength: 0)
     }

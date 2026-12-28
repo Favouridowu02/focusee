@@ -1,4 +1,4 @@
-import FocusCore
+import FocuseeCore
 import SwiftUI
 
 enum SettingsTab: String, CaseIterable { case general, shortcuts, apps }
@@ -119,8 +119,8 @@ struct AccessibilityRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Accessibility access (optional)")
                 Text(store.hasAccessibility
-                     ? "On. Focus reacts instantly when you switch windows."
-                     : "Off. Focus still works, but switching between two windows of the same app can take a moment to show, and it uses slightly more energy.")
+                     ? "On. Focusee reacts instantly when you switch windows."
+                     : "Off. Focusee still works, but switching between two windows of the same app can take a moment to show, and it uses slightly more energy.")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             Spacer()

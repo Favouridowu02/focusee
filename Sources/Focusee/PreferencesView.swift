@@ -1,4 +1,4 @@
-import FocusCore
+import FocuseeCore
 import SwiftUI
 
 /// Version B's settings: pictures where a choice is visual, and a sentence for anything that isn't obvious.
@@ -177,7 +177,7 @@ private struct AppsPage: View {
         Form {
             Section {
                 if store.settings.excludedApps.isEmpty {
-                    Text("No apps yet. Focus dims for every app.").foregroundStyle(.secondary)
+                    Text("No apps yet. Focusee dims for every app.").foregroundStyle(.secondary)
                 }
                 ForEach(store.settings.excludedApps) { app in
                     HStack {
@@ -207,7 +207,7 @@ private struct GeneralPage: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Open Focus when I log in to my Mac", isOn: Binding(get: { store.launchesAtLogin }, set: store.setLaunchesAtLogin))
+                Toggle("Open Focusee when I log in to my Mac", isOn: Binding(get: { store.launchesAtLogin }, set: store.setLaunchesAtLogin))
                 if let error = store.loginError { Text(error).font(.callout).foregroundStyle(.red) }
             }
             Section { FasterSwitchingRow(store: store) }
@@ -215,7 +215,7 @@ private struct GeneralPage: View {
                 LabeledContent {
                     Button("Show Welcome", action: showWelcome)
                 } label: {
-                    Text("New to Focus?")
+                    Text("New to Focusee?")
                     Text("See the welcome steps again. Your settings stay as they are.")
                 }
             }
@@ -232,8 +232,8 @@ struct FasterSwitchingRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Switch faster between windows of the same app")
                 Text(store.hasAccessibility
-                     ? "On. Focus follows you as soon as you switch."
-                     : "Optional. Without it, dimming follows about a quarter of a second later. macOS will ask you to allow Accessibility. Focus only uses it to notice which window you’re using, never what you type.")
+                     ? "On. Focusee follows you as soon as you switch."
+                     : "Optional. Without it, dimming follows about a quarter of a second later. macOS will ask you to allow Accessibility. Focusee only uses it to notice which window you’re using, never what you type.")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

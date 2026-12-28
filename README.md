@@ -1,66 +1,69 @@
-<img src="docs/icon.png" width="96" alt="">
+<p align="center"><img src="docs/icon.png" width="112" alt=""></p>
+<h1 align="center">Focusee</h1>
+<p align="center">A Mac menu bar app that dims everything but the window you're using.</p>
+<p align="center"><img src="docs/demo.gif" width="820" alt="A desktop with five windows. When Focusee turns on, all but one go dark, and the bright one changes as each window is clicked."></p>
 
-# Focus
+- **Follows you.** The light usually moves within 50 ms of switching apps, with no flicker.
+- **Explains itself.** The menu bar panel says what it's doing and why: "Keeping Safari bright", "Nothing to dim in full screen", "Paused".
+- **Stays out of the way.** Clicks pass straight through, and it can pause or turn itself off for the apps you choose.
+- **Keeps to itself.** No account, no tracking, no network access, and no permissions required.
 
-A macOS menu bar app that dims everything behind the window you're using. Requires macOS 14 or later, on Apple silicon or Intel.
+Swift, AppKit and SwiftUI. No dependencies. macOS 14 or later, Apple silicon and Intel.
 
-<img src="docs/settings.png" width="420" alt="Focus settings: Gentle, Medium and Strong dimming, with a slider each for Light Mode and Dark Mode">
+**[Read the case study](docs/case-study.md)** for the problems behind it and how they were solved.
 
-## Features
-
-- Smooth dimming that follows the active window, with clicks passing straight through
-- Separate strength for Light and Dark Mode, and an adjustable fade
-- Global shortcuts: ⌃⌥⌘F turns dimming on or off, ⌃⌥⌘↑ and ⌃⌥⌘↓ change the strength
-- Hold Fn to lift dimming for a moment
-- Several displays: one bright window overall, or one on each display
-- Apps that turn dimming off while you use them
-- A menu bar panel that says what Focus is doing, with a pause for 15 minutes or an hour
-- No account, no analytics, no network access
+<img src="docs/settings.png" width="420" alt="Focusee settings, with pictures for Gentle, Medium and Strong dimming and a slider each for Light Mode and Dark Mode">
 
 ## Install
 
-Open the DMG and drag Focus to Applications.
+Open the DMG and drag Focusee to Applications. If the build isn't notarized, macOS blocks it the first time: try to open it once, then go to System Settings › Privacy & Security and click Open Anyway.
 
-If the build isn't notarized, macOS blocks it the first time. Try to open it once, then go to System Settings › Privacy & Security and click Open Anyway.
+## Build
 
-## Build and run
-
-You need Xcode or the Command Line Tools (`xcode-select --install`). There are no other dependencies.
+You need Xcode or the Command Line Tools (`xcode-select --install`).
 
 ```
-scripts/build.sh
-open build/Focus.app
+scripts/build.sh          # build/Focusee.app
+scripts/dmg.sh            # build/Focusee-1.1.dmg, for Apple silicon and Intel
+scripts/site.sh           # build/site, the landing page with the DMG
 ```
 
-`scripts/build.sh --universal` builds for Apple silicon and Intel. `scripts/dmg.sh` does the same and packs it into `build/Focus-1.1.dmg`; the script explains how to sign and notarize a public release. Set `SIGN_IDENTITY` to sign with a Developer ID and `VERSION` to set the version. The bundle identifier is at the top of the script.
+`scripts/dmg.sh` explains how to sign and notarize a public release. Without a signing identity, macOS treats every rebuild as a new app and asks for Accessibility access again.
 
-Quit HazeOver and similar apps first, or both will dim the screen.
+## How it works
 
-## Permissions
+A black, click-through window sits directly beneath the active window. When focus moves:
 
-None are required. Accessibility is optional: with it, macOS reports window switches directly. Without it, Focus checks the window order four times a second while the Mac is in use and every two seconds otherwise.
+1. `FocusTracker` hears about it from macOS.
+2. `WindowServer` reads the order of the open windows. This needs no permission, because it doesn't include their contents.
+3. `Planner` decides which window stays bright and how dark the rest should be.
+4. `DisplayOverlay` moves the dimming and fades it.
 
-Builds are ad hoc signed by default, so macOS treats each rebuild as a new app and Accessibility has to be granted again. Signing with a real identity avoids that.
-
-## Layout
-
-- `Sources/FocusCore`: decides what gets dimmed. No AppKit, fully unit tested.
-- `Sources/Focus`: overlays, window tracking, shortcuts, menu and settings. `DimmingEngine` knows nothing about the UI, so automation can drive it later.
-- `Sources/TestWindows`, `Sources/Probe`: development tools used by `scripts/verify.sh`.
+| Folder | What's in it |
+|---|---|
+| `Sources/FocuseeCore` | The decisions: planning, fades, settings and wording. No AppKit, so it's fully unit tested. |
+| `Sources/Focusee` | The app: windows, tracking, panel, settings and shortcuts |
+| `Sources/Probe`, `Sources/TestWindows` | Tools that check the real app from outside |
+| `site` | The landing page, in plain HTML, CSS and JavaScript |
 
 ## Tests
 
-- `scripts/test.sh` runs the unit tests.
-- `scripts/build.sh --test-apps && scripts/verify.sh` checks the real app from outside. It takes over window focus, waits until nobody is using the Mac, and reports `UNTESTED` if it keeps getting interrupted.
+```
+scripts/test.sh                                     # unit tests
+scripts/build.sh --test-apps && scripts/verify.sh   # checks the real app on screen
+```
 
-## A/B test
-
-Version B is the interface in normal builds. A is the original from version 1.0. `scripts/ab.sh` builds both, with local usage counts, to compare them. See [docs/ab-test.md](docs/ab-test.md).
+The second one switches between test windows and reads the actual window order and opacity from macOS. It waits until nobody is using the Mac.
 
 ## Known limitations
 
-- Clicking the desktop while a Finder window is the frontmost window dims around that Finder window, because the two cases look the same to other apps.
-- Sheets are recognised by position. A small window centred exactly over a larger one from the same app is treated as a sheet, so both stay bright.
-- Split View isn't dimmed. macOS places the dimming in front of full screen apps instead of behind them, so Focus stays out of full screen Spaces.
-- Without Accessibility, switching between windows of one app takes up to about 0.3 seconds to show.
-- The menu bar looks slightly darker while dimming is on, because the wallpaper behind it is dimmed.
+- Nothing is dimmed in full screen or Split View. macOS places the dimming in front of full screen apps instead of behind them, so Focusee stays out.
+- Without Accessibility access, switching between two windows of the same app takes about a quarter of a second to show.
+- Clicking the desktop while a Finder window is in front dims around that window, because the two cases look the same from outside.
+- A small window centred exactly over a larger one from the same app is treated as its dialog, so both stay bright.
+
+There is also an [A/B test kit](docs/ab-test.md) for comparing the current interface with the first one.
+
+## License
+
+[MIT](LICENSE). Made by Favour Idowu.

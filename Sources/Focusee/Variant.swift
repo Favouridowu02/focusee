@@ -13,7 +13,7 @@ enum Variant: String {
     /// Opening one version closes the others, so two copies never dim the screen at once.
     @MainActor static func quitOtherCopies() {
         let mine = Bundle.main.bundleIdentifier
-        for id in ["com.indiehacked.focus", "com.indiehacked.focus.a", "com.indiehacked.focus.b"] where id != mine {
+        for id in ["com.indiehacked.focusee", "com.indiehacked.focusee.a", "com.indiehacked.focusee.b"] where id != mine {
             NSRunningApplication.runningApplications(withBundleIdentifier: id).forEach { $0.terminate() }
         }
     }

@@ -1,6 +1,6 @@
-// Checks a running Focus from the outside, using the window server's own window order and opacity.
+// Checks a running Focusee from the outside, using the window server's own window order and opacity.
 // Usage: Probe main|excluded <TestA.app> <TestB.app>. Set ONLY to part of a group name to run just that.
-// Expects Focus to run at 50% with a 0.25 s fade.
+// Expects Focusee to run at 50% with a 0.25 s fade.
 import Cocoa
 
 let target = 0.5
@@ -18,9 +18,9 @@ func spin(_ s: Double) { RunLoop.main.run(until: Date(timeIntervalSinceNow: s)) 
 _ = NSApplication.shared
 let args = CommandLine.arguments
 /// FOCUS_ID checks a differently named copy, ignoring a regular one that is also running.
-let focusID = ProcessInfo.processInfo.environment["FOCUS_ID"] ?? "com.indiehacked.focus"
-let ignored = focusID == "com.indiehacked.focus" ? nil : pid("com.indiehacked.focus")
-guard let focus = pid(focusID) else { print("Focus is not running"); exit(2) }
+let focusID = ProcessInfo.processInfo.environment["FOCUS_ID"] ?? "com.indiehacked.focusee"
+let ignored = focusID == "com.indiehacked.focusee" ? nil : pid("com.indiehacked.focusee")
+guard let focus = pid(focusID) else { print("Focusee is not running"); exit(2) }
 let urls = [URL(fileURLWithPath: args[2]), URL(fileURLWithPath: args[3])]
 let ids = urls.map { Bundle(url: $0)!.bundleIdentifier! }
 let original = NSWorkspace.shared.frontmostApplication?.bundleURL
@@ -177,7 +177,7 @@ if args[1] == "excluded" {
     open(missionControl); spin(1); open(urls[0])
     result("dimming returns after Mission Control", wait(2) { isDimmed(pids[0]) } != nil)
 
-    // Focus must still pick the desktop up when Finder has no windows in front.
+    // Focusee must still pick the desktop up when Finder has no windows in front.
     open(URL(fileURLWithPath: "/System/Library/CoreServices/Finder.app")); spin(0.8)
     let finder = pid("com.apple.finder")!
     if windows().contains(where: { $0.pid == finder && $0.size.width >= 100 }) { lines.append("SKIP desktop: Finder has windows open") }

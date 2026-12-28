@@ -1,5 +1,5 @@
 import AppKit
-import FocusCore
+import FocuseeCore
 import SwiftUI
 
 /// Version B's menu bar item. It opens a panel that never takes focus from the app in use, so the dimming
@@ -53,7 +53,7 @@ final class StatusPanel: NSObject, StatusControl {
     func updateIcon() {
         let on = store.isDimmingWanted
         item.button?.image = StatusMenu.icon(on: on)
-        item.button?.setAccessibilityLabel(on ? "Focus, dimming on" : "Focus, dimming off")
+        item.button?.setAccessibilityLabel(on ? "Focusee, dimming on" : "Focusee, dimming off")
     }
 
     /// Clicking the icon while the panel is open first closes it as an outside click; don't reopen it then.

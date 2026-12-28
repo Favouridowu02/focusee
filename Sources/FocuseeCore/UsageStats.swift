@@ -50,7 +50,7 @@ public struct UsageStats: Codable, Equatable, Sendable {
     private var minutes: Int { days.values.reduce(0) { $0 + $1.minutesOn + $1.minutesOff } }
 
     public func report(version: String) -> String {
-        var lines = ["Focus test results, version \(version)", "Days used: \(days.count)",
+        var lines = ["Focusee test results, version \(version)", "Days used: \(days.count)",
                      "Kept dimming on: \(shareOn.map { "\(Int(($0 * 100).rounded()))% of \(minutes) minutes" } ?? "no data yet")"]
         for event in Event.allCases {
             lines.append("\(event.label): \(days.values.reduce(0) { $0 + ($1.events[event.rawValue] ?? 0) })")

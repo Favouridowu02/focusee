@@ -1,23 +1,23 @@
 #!/bin/zsh
-# Builds build/Focus.app. Options: --universal (Apple silicon and Intel), --test-apps (for verify.sh)
-# VARIANT=A or B builds "Focus A.app" or "Focus B.app" for the A/B test instead (see docs/ab-test.md)
+# Builds build/Focusee.app. Options: --universal (Apple silicon and Intel), --test-apps (for verify.sh)
+# VARIANT=A or B builds "Focusee A.app" or "Focusee B.app" for the A/B test instead (see docs/ab-test.md)
 # Environment: SIGN_IDENTITY (default "-", ad hoc), VERSION (default 1.1)
 set -e
 cd "${0:h}/.."
-id=com.indiehacked.focus; version=${VERSION:-1.1}; identity=${SIGN_IDENTITY:--}
-name=Focus; variant=$VARIANT
-if [[ -n $variant ]]; then name="Focus $variant"; id=$id.${variant:l}; fi
+id=com.indiehacked.focusee; version=${VERSION:-1.1}; identity=${SIGN_IDENTITY:--}
+name=Focusee; variant=$VARIANT
+if [[ -n $variant ]]; then name="Focusee $variant"; id=$id.${variant:l}; fi
 mkdir -p build
 
 if [[ " $* " == *" --universal "* ]]; then
   for arch in arm64 x86_64; do
-    swift build -c release --product Focus --triple $arch-apple-macosx14.0 --scratch-path .build/$arch
+    swift build -c release --product Focusee --triple $arch-apple-macosx14.0 --scratch-path .build/$arch
   done
-  binary=build/Focus-universal
-  lipo -create .build/{arm64,x86_64}/release/Focus -output $binary
+  binary=build/Focusee-universal
+  lipo -create .build/{arm64,x86_64}/release/Focusee -output $binary
 else
-  swift build -c release --product Focus
-  binary=.build/release/Focus
+  swift build -c release --product Focusee
+  binary=.build/release/Focusee
 fi
 
 bundle() { # name, binary, identifier, menu bar only
@@ -42,7 +42,7 @@ bundle() { # name, binary, identifier, menu bar only
 ${variant:+<key>FocusVariant</key><string>$variant</string>}
 </dict></plist>
 P
-  [[ $1 == Focus* ]] && cp Resources/AppIcon.icns "$app/Contents/Resources/"
+  [[ $1 == Focusee* ]] && cp Resources/AppIcon.icns "$app/Contents/Resources/"
   local stamp=(); [[ $identity == "-" ]] || stamp=(--timestamp) # notarizing requires a timestamp
   codesign --force --options runtime $stamp -s "$identity" "$app"
 }

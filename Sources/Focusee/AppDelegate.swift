@@ -1,5 +1,5 @@
 import AppKit
-import FocusCore
+import FocuseeCore
 import SwiftUI
 
 @MainActor
@@ -93,18 +93,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showSettings() {
         store.refreshLoginStatus()
         if Variant.current == .a {
-            show("settings", title: "Focus Settings") { SettingsView(store: store) }
+            show("settings", title: "Focusee Settings") { SettingsView(store: store) }
         } else {
             present(windows["settings"] ?? PreferencesPage.makeWindow(store: store) { [weak self] in self?.showOnboarding() }, id: "settings")
         }
     }
 
     private func showOnboarding() {
-        show("onboarding", title: "Welcome to Focus") {
+        show("onboarding", title: "Welcome to Focusee") {
             let done = { [weak self] in
                 self?.store.finishOnboarding()
                 self?.windows.removeValue(forKey: "onboarding")?.close()
-                // Show where Focus lives, since it has no Dock icon.
+                // Show where Focusee lives, since it has no Dock icon.
                 (self?.menu as? StatusPanel)?.open()
             }
             if Variant.current == .a { OnboardingView(store: store, done: done) } else { WelcomeView(store: store, done: done) }
@@ -134,7 +134,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private static func mainMenu() -> NSMenu {
         let items = NSMenu()
         items.addItem(withTitle: "Close", action: #selector(NSWindow.performClose), keyEquivalent: "w")
-        items.addItem(withTitle: "Quit Focus", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        items.addItem(withTitle: "Quit Focusee", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         let main = NSMenu(), item = NSMenuItem()
         item.submenu = items
         main.addItem(item)
@@ -142,7 +142,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func render(to directory: URL) {
-        store.update(reason: .dimming, app: .current)
+        store.update(reason: .dimming, app: NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first)
         store.setExcluded(true, bundleID: "com.apple.QuickTimePlayerX", name: "QuickTime Player")
         let pages: [(String, NSWindow)] = SettingsTab.allCases.map {
             ("settings-\($0.rawValue)", Self.makeWindow(title: "", content: SettingsView(store: store, tab: $0)))
@@ -150,16 +150,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
              ("welcome-1", Self.makeWindow(title: "", content: WelcomeView(store: store) {})),
              ("welcome-2", Self.makeWindow(title: "", content: WelcomeView(store: store, step: 2) {})),
         ] + PreferencesPage.allCases.map { ("preferences-\($0.rawValue.lowercased())", PreferencesPage.makeWindow(store: store, page: $0) {}) } + [
-             ("panel", Self.makeWindow(title: "", content: PanelView(store: store, openSettings: {}, close: {}))),
+             ("panel", Self.makeWindow(title: "", content: PanelView(store: store, openSettings: {}, close: {}).environment(\.controlActiveState, .key))),
              ("message", Self.makeWindow(title: "", content: MessageView(text: "Strength 50%", level: 0.5).padding(20)))]
         for (_, window) in pages { window.setFrameOrigin(NSPoint(x: -5000, y: -5000)); window.orderBack(nil) }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            for (name, window) in pages {
-                guard let view = window.contentView?.superview, let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { continue }
+        // Each window becomes key for a moment, so its controls are drawn in their active colours.
+        NSApp.activate(ignoringOtherApps: true)
+        for (i, page) in pages.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8 + Double(i) * 0.4) { page.1.makeKeyAndOrderFront(nil) }
+        }
+        for (i, (name, window)) in pages.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.1 + Double(i) * 0.4) {
+                guard let view = window.contentView?.superview, let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
                 view.cacheDisplay(in: view.bounds, to: rep)
                 try? rep.representation(using: .png, properties: [:])?.write(to: directory.appendingPathComponent("\(name).png"))
             }
-            NSApp.terminate(nil)
         }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.4 + Double(pages.count) * 0.4) { NSApp.terminate(nil) }
     }
 }

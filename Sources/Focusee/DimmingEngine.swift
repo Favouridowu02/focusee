@@ -1,5 +1,5 @@
 import AppKit
-import FocusCore
+import FocuseeCore
 
 /// Connects the tracker, the planner and the overlays. Knows nothing about menus or settings windows.
 @MainActor
