@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus: dim everything but the window you’re in</title>
+<meta name="description" content="A Mac menu bar app that keeps your active window bright and darkens everything behind it. No permissions required, no account, no network access.">
+<meta property="og:title" content="Focus for Mac">
+<meta property="og:description" content="Dim everything but the window you’re in.">
+<meta name="theme-color" content="#12292c">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+
+<header class="desktop" id="top">
+  <nav class="menubar" aria-label="Main">
+    <a class="brand" href="#top">Focus</a>
+    <a href="#displays">Displays</a>
+    <a href="#settings">Settings</a>
+    <a href="#questions">Questions</a>
+    <a class="end" href="#download">Download</a>
+  </nav>
+
+  <div class="stage" id="stage">
+    <section class="win doc" data-name="Draft">
+      <button class="bar" type="button" aria-label="Bring Draft to the front"><i></i>Draft</button>
+      <div class="body">
+        <p class="doc-title">Spring launch plan</p>
+        <p>Ship the beta to the first fifty people on the list. Read every reply before changing anything.</p>
+        <p>Then write the announcement. One page, no adjectives.</p>
+        <p>Open question: do we show the price on day one?</p>
+      </div>
+    </section>
+
+    <section class="win player" data-name="Music">
+      <button class="bar" type="button" aria-label="Bring Music to the front"><i></i>Music</button>
+      <div class="body">
+        <span class="art"></span>
+        <div><b>Slow Harbour</b><span>Track 4 of 11</span><span class="progress"></span></div>
+      </div>
+    </section>
+
+    <section class="win calendar" data-name="Calendar">
+      <button class="bar" type="button" aria-label="Bring Calendar to the front"><i></i>Calendar</button>
+      <div class="body">
+        <div><b>Mon</b><span class="e1">Standup</span><span class="e2 tall">Design review</span></div>
+        <div><b>Tue</b><span class="e3 tall">Interviews</span><span class="e1">1:1 Priya</span></div>
+        <div><b>Wed</b><span class="e1">Standup</span><span class="e4">Dentist</span></div>
+        <div><b>Thu</b><span class="e2">Budget</span><span class="e3 tall">Workshop</span></div>
+      </div>
+    </section>
+
+    <section class="win chat" data-name="Team chat">
+      <button class="bar" type="button" aria-label="Bring Team chat to the front"><i></i>Team chat</button>
+      <ul class="body">
+        <li><span class="dot a"></span><span><b>Marcus</b>did you see my last message?</span><em>4</em></li>
+        <li><span class="dot b"></span><span><b>#random</b>ok but look at this dog</span><em>27</em></li>
+        <li><span class="dot c"></span><span><b>Ines</b>quick question when you’re free</span><em>1</em></li>
+        <li><span class="dot d"></span><span><b>#launch</b>new comment on the draft</span><em>9</em></li>
+      </ul>
+    </section>
+
+    <section class="win main" data-name="Focus">
+      <button class="bar" type="button" aria-label="Bring Focus to the front"><i></i>Focus</button>
+      <div class="body">
+        <h1>Dim everything but the window you’re in.</h1>
+        <p>Focus is a Mac menu bar app. It keeps your active window bright, darkens the rest, and follows you as you switch.</p>
+        <a class="button" href="Focus.dmg" download>Download for Mac</a>
+        <p class="small">macOS 14 or later, Apple silicon and Intel</p>
+        <p class="hint">Try it: click any window behind this one.</p>
+      </div>
+    </section>
+
+    <div class="shade" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <div class="menu" role="group" aria-label="Demo controls">
+      <button type="button" id="toggle">Turn Dimming Off</button>
+      <label for="strength"><span>Dimming</span><output id="value" for="strength">50%</output></label>
+      <input type="range" id="strength" min="0" max="100" value="50">
+      <button type="button" id="lift">Hold to see everything</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h2>You don’t have to close anything.</h2>
+    <p>Chat, calendar and that half-finished draft can all stay open. They just stop competing with the thing in front of you. When you need one, click it, and the light moves with you.</p>
+  </section>
+
+  <section class="displays" id="displays">
+    <div>
+      <h2>Two screens, two ways to work</h2>
+      <p>Darken the second screen completely, or keep one window bright on each so your reference stays readable.</p>
+      <fieldset>
+        <legend>With several displays</legend>
+        <label><input type="radio" name="mode" value="one" checked> Keep only the active window bright</label>
+        <label><input type="radio" name="mode" value="each"> Keep one window bright on each display</label>
+      </fieldset>
+    </div>
+    <div class="screens" aria-hidden="true">
+      <div class="screen"><span class="mini back"></span><span class="veil"></span><span class="mini front"></span></div>
+      <div class="screen second"><span class="mini back"></span><span class="veil"></span><span class="mini front"></span><span class="veil full"></span></div>
+    </div>
+  </section>
+
+  <section class="settings" id="settings">
+    <img src="settings.png" width="960" height="1064" alt="Focus settings, with sliders for Light Mode, Dark Mode and fade, a choice for several displays, and Open at login">
+    <div>
+      <h2>Set it once, then forget it</h2>
+      <dl>
+        <dt>Light and dark, separately</dt>
+        <dd>A dark desktop needs more dimming than a bright one, so each has its own strength.</dd>
+        <dt>Hold Fn to see everything</dt>
+        <dd>Dimming lifts while you hold the key. Handy for dragging a file from one window to another.</dd>
+        <dt>Leave some apps alone</dt>
+        <dd>Pick the apps Focus should ignore, such as video, design or presentation tools.</dd>
+        <dt>Your own shortcuts</dt>
+        <dd>Turn dimming on or off, or change its strength, without leaving the keyboard.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="numbers">
+    <h2>Light on your Mac</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Time to follow you to another app</th><td>about 25 ms</td></tr>
+        <tr><th scope="row">Processor use when idle</th><td>about 0.3%</td></tr>
+        <tr><th scope="row">Memory</th><td>12 MB</td></tr>
+        <tr><th scope="row">Permissions required</th><td>None</td></tr>
+        <tr><th scope="row">Data sent anywhere</th><td>None</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Measured on a MacBook Pro with M1 Pro, macOS 26.5.</p>
+  </section>
+
+  <section class="questions" id="questions">
+    <h2>Questions</h2>
+    <details>
+      <summary>macOS says it can’t open Focus. What now?</summary>
+      <p>This version isn’t notarized by Apple yet, so macOS blocks it the first time. Try to open it once, then go to System Settings › Privacy &amp; Security and click Open Anyway.</p>
+    </details>
+    <details>
+      <summary>Why does it offer Accessibility access?</summary>
+      <p>It’s optional. With it, macOS tells Focus the moment you switch between two windows of the same app. Without it, that switch takes about a quarter of a second to show. Focus doesn’t read what you type or what’s in your windows.</p>
+    </details>
+    <details>
+      <summary>Can I still click on dimmed windows?</summary>
+      <p>Yes. Clicks pass straight through the dimming, exactly as if it weren’t there.</p>
+    </details>
+    <details>
+      <summary>What happens in full screen?</summary>
+      <p>Nothing is dimmed in full screen or Split View. Dimming comes back when you return to your desktop.</p>
+    </details>
+    <details>
+      <summary>Can I use it alongside another dimming app?</summary>
+      <p>Quit the other one first. Otherwise both will darken your screen.</p>
+    </details>
+  </section>
+
+  <section class="download" id="download">
+    <img src="icon.png" width="112" height="112" alt="">
+    <h2>Give one window the light.</h2>
+    <a class="button" href="Focus.dmg" download>Download for Mac</a>
+    <p class="small">Open the file and drag Focus to Applications. Requires macOS 14 or later.</p>
+  </section>
+</main>
+
+<footer><p>Focus for Mac. This page uses no cookies or analytics.</p></footer>
+</body>
+</html>

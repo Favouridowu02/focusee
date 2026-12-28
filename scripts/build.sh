@@ -1,0 +1,54 @@
+#!/bin/zsh
+# Builds build/Focus.app. Options: --universal (Apple silicon and Intel), --test-apps (for verify.sh)
+# Environment: SIGN_IDENTITY (default "-", ad hoc), VERSION (default 1.0)
+set -e
+cd "${0:h}/.."
+id=com.indiehacked.focus; version=${VERSION:-1.0}; identity=${SIGN_IDENTITY:--}
+mkdir -p build
+
+if [[ " $* " == *" --universal "* ]]; then
+  for arch in arm64 x86_64; do
+    swift build -c release --product Focus --triple $arch-apple-macosx14.0 --scratch-path .build/$arch
+  done
+  binary=build/Focus-universal
+  lipo -create .build/{arm64,x86_64}/release/Focus -output $binary
+else
+  swift build -c release --product Focus
+  binary=.build/release/Focus
+fi
+
+bundle() { # name, binary, identifier, menu bar only
+  local app="build/$1.app"
+  rm -rf "$app"; mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+  cp "$2" "$app/Contents/MacOS/$1"
+  cat > "$app/Contents/Info.plist" <<P
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>$1</string>
+<key>CFBundleExecutable</key><string>$1</string>
+<key>CFBundleIdentifier</key><string>$3</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>$version</string>
+<key>CFBundleVersion</key><string>$version</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>LSUIElement</key><$4/>
+</dict></plist>
+P
+  [[ $1 == Focus ]] && cp Resources/AppIcon.icns "$app/Contents/Resources/"
+  local stamp=(); [[ $identity == "-" ]] || stamp=(--timestamp) # notarizing requires a timestamp
+  codesign --force --options runtime $stamp -s "$identity" "$app"
+}
+bundle Focus $binary $id true
+
+if [[ " $* " == *" --test-apps "* ]]; then
+  swift build -c release --product TestWindows
+  swift build -c release --product Probe
+  bundle TestA .build/release/TestWindows local.focus.testA false
+  bundle TestB .build/release/TestWindows local.focus.testB false
+  cp .build/release/Probe build/Probe
+fi
+echo "Built build/Focus.app"
