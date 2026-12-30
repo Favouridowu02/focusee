@@ -102,20 +102,3 @@ new IntersectionObserver(([entry], observer) => {
   observer.disconnect();
   setTimeout(() => { if (!touched) setOn(true); }, 1600);
 }, { threshold: 0.6 }).observe(stage);
-
-// "It tells you what it's doing": the app's own wording for each situation.
-const situations = {
-  working: ["Keeping Safari bright", "Everything behind it is darker.", true],
-  full: ["Nothing to dim in full screen", "Dimming comes back on your desktop.", true],
-  paused: ["Paused", "Dimming comes back at 3:15 PM.", false],
-  excluded: ["Not dimming for Final Cut Pro", "You turned it off for this app.", true],
-  off: ["Dimming is off", "All your windows look normal.", false],
-};
-const states = [...document.querySelectorAll("[data-state]")];
-for (const button of states) button.addEventListener("click", () => {
-  const [t, d, isOn] = situations[button.dataset.state];
-  document.getElementById("s-title").textContent = t;
-  document.getElementById("s-detail").textContent = d;
-  document.getElementById("s-toggle").dataset.on = isOn;
-  states.forEach((b) => b.setAttribute("aria-pressed", b === button));
-});

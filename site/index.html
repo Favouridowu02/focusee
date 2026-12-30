@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Focusee: dim everything but the window you’re using</title>
-<meta name="description" content="Focusee is a Mac menu bar app that keeps the window you’re using bright and darkens everything behind it. No account, no tracking.">
-<meta property="og:title" content="Focusee for Mac">
-<meta property="og:description" content="Dim everything but the window you’re using.">
+<title>Focusee: spend your attention on one window</title>
+<meta name="description" content="Your attention is limited. Focusee is a free Mac app that dims every window except the one you’re using, so the rest stops pulling at you.">
+<meta property="og:title" content="Your attention is limited. Spend it on one window.">
+<meta property="og:description" content="Focusee dims every window on your Mac except the one you’re using. Free.">
 <meta name="theme-color" content="#12292c">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
@@ -17,20 +17,25 @@
 <nav class="top" aria-label="Main">
   <a class="brand" href="#start"><img src="icon.png" width="28" height="28" alt="">Focusee</a>
   <a class="link" href="#demo">See it work</a>
-  <a class="link" href="#settings">Settings</a>
   <a class="link" href="#questions">Questions</a>
-  <a class="button small-button" href="Focusee.dmg" download>Download</a>
+  <a class="button small-button" href="Focusee.dmg" download>Get it free</a>
 </nav>
 
 <header class="hero wallpaper" id="start">
-  <div class="ghosts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="noise" aria-hidden="true">
+    <div><b>Team chat</b><p>27 unread messages</p></div>
+    <div><b>Inbox</b><p>“Just circling back on this”</p></div>
+    <div><b>Calendar</b><p>Starts in 5 minutes</p></div>
+    <div><b>News</b><p>You need to see this</p></div>
+    <div><b>Shopping</b><p>Your cart misses you</p></div>
+  </div>
   <div class="hero-text">
     <span class="lights" aria-hidden="true"></span>
-    <img src="icon.png" width="128" height="128" alt="">
-    <h1>Focusee</h1>
-    <p class="tagline">Dim everything but the window you’re using.</p>
-    <p class="actions"><a class="button" href="Focusee.dmg" download>Download for Mac</a> <a class="quiet" href="#demo">See it work</a></p>
-    <p class="fine">macOS 14 or later, Apple silicon and Intel</p>
+    <p class="name"><img src="icon.png" width="44" height="44" alt="">Focusee</p>
+    <h1>Your attention is limited. Spend it on one window.</h1>
+    <p class="tagline">Focusee dims everything on your Mac except the window you’re using, so the rest stops pulling at you.</p>
+    <p class="actions"><a class="button" href="Focusee.dmg" download>Get Focusee free</a> <a class="quiet" href="#demo">Try it on this page</a></p>
+    <p class="fine">No account. For macOS 14 or later.</p>
   </div>
 </header>
 
@@ -38,8 +43,8 @@
   <section class="demo" id="demo">
     <div class="demo-head">
       <div>
-        <h2>You’re writing. Everything else wants a word.</h2>
-        <p>This is a normal desk on a normal afternoon. Turn Focusee on, then click any window to work in it.</p>
+        <h2>Feel the difference in one click</h2>
+        <p>You’re trying to finish one paragraph. Everything else wants a word. Switch Focusee on, then click any window.</p>
       </div>
       <div class="switcher" role="group" aria-label="Compare">
         <button type="button" data-on="false">Without</button>
@@ -115,123 +120,72 @@
     </div>
   </section>
 
-  <section class="story">
-    <div>
-      <h2>Nothing to close. Nothing to tidy.</h2>
-      <p>You keep windows open because you need them. Just not all at once.</p>
-      <p>Focusee leaves every window where it is and turns the light down on the ones you aren’t using. When you switch, the light moves with you. There’s no timer to start and no list of websites to block.</p>
-    </div>
-    <ul class="ticks">
-      <li>Follows you between apps and windows</li>
-      <li>Clicks go straight through to dimmed windows</li>
-      <li>Stays out of the way in full screen</li>
-      <li>Turns itself off for the apps you choose</li>
-      <li>Pauses for 15 minutes or an hour, then comes back</li>
-      <li>No account, no tracking, no internet needed</li>
-    </ul>
-  </section>
-
-  <section class="explain">
-    <div class="wallpaper frame">
-      <div class="panel" aria-live="polite">
-        <div class="status">
-          <p><b id="s-title">Keeping Safari bright</b><span id="s-detail">Everything behind it is darker.</span></p>
-          <span class="toggle" id="s-toggle" data-on="true" aria-hidden="true"></span>
-        </div>
+  <section class="why">
+    <h2>You don’t have to look at a window for it to distract you</h2>
+    <p class="lead">The red badge. The email you’re avoiding. The tab you meant to close on Monday. They sit at the edge of your eye and ask for a little of you, all day. Turn the light down on them.</p>
+    <div class="reasons">
+      <div>
+        <h3>Keep it all open</h3>
+        <p>Your windows stay exactly where you left them. They just stop shouting.</p>
       </div>
-    </div>
-    <div>
-      <h2>It tells you what it’s doing, and why</h2>
-      <p>Click the menu bar icon and the first line answers the question you came with. Try a few:</p>
-      <div class="states" role="group" aria-label="Situations">
-        <button type="button" data-state="working" aria-pressed="true">I’m using Safari</button>
-        <button type="button" data-state="full" aria-pressed="false">I’m in full screen</button>
-        <button type="button" data-state="paused" aria-pressed="false">I paused it</button>
-        <button type="button" data-state="excluded" aria-pressed="false">I’m editing video</button>
-        <button type="button" data-state="off" aria-pressed="false">I turned it off</button>
+      <div>
+        <h3>Forget it’s there</h3>
+        <p>Click another window and the light goes with you. There’s no timer to start and no mode to remember.</p>
+      </div>
+      <div>
+        <h3>Look up when you want</h3>
+        <p>Hold Fn to see everything. Pause for 15 minutes. Turn it off for the apps where you need the whole screen.</p>
       </div>
     </div>
   </section>
 
-  <section class="displays" id="displays">
+  <section class="settings">
     <div>
-      <h2>Two screens? You decide what stays bright.</h2>
-      <fieldset>
-        <legend class="hidden">What stays bright</legend>
-        <label><input type="radio" name="mode" value="one" checked><span><b>Only the window I’m using</b>The other screen goes dark until you move to it.</span></label>
-        <label><input type="radio" name="mode" value="each"><span><b>One window on each screen</b>Keep notes or a reference readable while you work.</span></label>
-      </fieldset>
+      <h2>Pick a strength. Get back to work.</h2>
+      <p>Gentle takes the edge off. Strong makes the rest of your Mac almost disappear. Your real windows change as you choose, so you’ll know the right one when you see it.</p>
     </div>
-    <div class="screens" aria-hidden="true">
-      <div class="screen"><span class="mini back"></span><span class="veil"></span><span class="mini front"></span></div>
-      <div class="screen second"><span class="mini back"></span><span class="veil"></span><span class="mini front"></span><span class="veil full"></span></div>
-    </div>
+    <img src="settings.png" width="1040" height="1150" alt="Focusee settings, with pictures of Gentle, Medium and Strong dimming and a slider each for Light Mode and Dark Mode">
   </section>
 
-  <section class="settings" id="settings">
-    <div>
-      <h2>Settings that make sense the first time</h2>
-      <dl>
-        <dt>Choose by looking</dt>
-        <dd>Gentle, Medium and Strong are pictures, and your real windows change as you pick.</dd>
-        <dt>Different for light and dark</dt>
-        <dd>Set a strength for Light Mode and another for Dark Mode. Focusee marks the one in use.</dd>
-        <dt>Hold Fn to peek</dt>
-        <dd>Everything brightens while you hold the key. Handy when you drag a file between windows.</dd>
-        <dt>Shortcuts, spelled out</dt>
-        <dd>“Control + Option + Command + F”, not a row of symbols. Change any of them.</dd>
-      </dl>
-    </div>
-    <img src="settings.png" width="1040" height="1150" alt="Focusee settings, with Gentle, Medium and Strong dimming and a slider each for Light Mode and Dark Mode">
-  </section>
-
-  <section class="numbers">
-    <h2>You won’t notice it running</h2>
-    <table>
-      <tbody>
-        <tr><th scope="row">Following you to another app</th><td>usually under 50 ms</td></tr>
-        <tr><th scope="row">Processor use while you work</th><td>under 1%</td></tr>
-        <tr><th scope="row">Memory</th><td>20 to 40 MB</td></tr>
-        <tr><th scope="row">Permissions you have to give</th><td>None</td></tr>
-        <tr><th scope="row">Data that leaves your Mac</th><td>None</td></tr>
-      </tbody>
-    </table>
-    <p class="fine">Measured on a MacBook Pro with M1 Pro, macOS 26.5.</p>
+  <section class="asks">
+    <h2>It gives you your attention back. Here’s what it takes.</h2>
+    <dl>
+      <div><dt>Your money</dt><dd>None. It’s free.</dd></div>
+      <div><dt>Your email</dt><dd>Never asked for.</dd></div>
+      <div><dt>Your data</dt><dd>Stays on your Mac.</dd></div>
+      <div><dt>Your Mac’s power</dt><dd>Under 1% of the processor.</dd></div>
+    </dl>
   </section>
 
   <section class="questions" id="questions">
-    <h2>Questions</h2>
-    <details>
+    <h2>Before you download</h2>
+    <details id="open">
       <summary>My Mac says it can’t open Focusee. What do I do?</summary>
-      <p>Apple hasn’t checked this version yet, so your Mac blocks it the first time. Try to open it once. Then go to System Settings, choose Privacy &amp; Security, and click Open Anyway.</p>
+      <p>Apple hasn’t checked this version yet, so your Mac blocks it the first time. Try to open it once. Then go to System Settings, choose Privacy &amp; Security, and click Open Anyway. You only do this once.</p>
     </details>
     <details>
-      <summary>I opened it, but where is it?</summary>
-      <p>At the top of your screen, in the menu bar. Look for two small overlapping windows. If you have a lot of icons there, open Focusee again and its settings will appear.</p>
+      <summary>Where does it go once it’s open?</summary>
+      <p>To the menu bar at the top of your screen. Look for two small overlapping windows. If you can’t spot it, open Focusee again and its settings will appear.</p>
     </details>
     <details>
       <summary>Can I still click on dimmed windows?</summary>
       <p>Yes, just as you normally would. The window you click becomes the bright one.</p>
     </details>
     <details>
-      <summary>Why isn’t anything dimmed in full screen?</summary>
-      <p>One app is filling the screen, so there’s nothing behind it to dim. Split View works the same way. Dimming comes back on your desktop.</p>
+      <summary>What about full screen?</summary>
+      <p>When one app fills the screen, there’s nothing behind it to dim, so Focusee rests. Split View works the same way. Dimming comes back on your desktop.</p>
     </details>
     <details>
-      <summary>Why does it offer to “switch faster”?</summary>
-      <p>Without extra permission, Focusee notices a switch between two windows of the same app about a quarter of a second late. If you allow Accessibility, macOS tells it straight away. It’s optional, and Focusee never reads what you type.</p>
-    </details>
-    <details>
-      <summary>Can I use it with another dimming app?</summary>
-      <p>Quit the other one first, or both will darken your screen.</p>
+      <summary>Can it see what I’m doing?</summary>
+      <p>It knows which window is in front, and that’s all it needs. It can’t see what’s inside your windows, it doesn’t read what you type, and it never goes online.</p>
     </details>
   </section>
 
   <section class="download wallpaper" id="download">
     <img src="icon.png" width="96" height="96" alt="">
-    <h2>Get back to the window that matters.</h2>
-    <a class="button" href="Focusee.dmg" download>Download for Mac</a>
-    <p class="fine">Open the file, then drag Focusee to Applications.</p>
+    <h2>Give your next hour to one window.</h2>
+    <a class="button" href="Focusee.dmg" download>Get Focusee free</a>
+    <p class="fine">Drag it to Applications and open it. <a href="#open">Mac won’t let you?</a></p>
   </section>
 </main>
 

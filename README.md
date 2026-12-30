@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icon.png" width="112" alt=""></p>
 <h1 align="center">Focusee</h1>
-<p align="center">A Mac menu bar app that dims everything but the window you're using.</p>
+<p align="center"><b>Your attention is limited. Spend it on one window.</b><br>A free Mac menu bar app that dims everything except the window you're using.</p>
 <p align="center"><img src="docs/demo.gif" width="820" alt="A desktop with five windows. When Focusee turns on, all but one go dark, and the bright one changes as each window is clicked."></p>
 
 - **Follows you.** The light usually moves within 50 ms of switching apps, with no flicker.
@@ -16,7 +16,7 @@ Swift, AppKit and SwiftUI. No dependencies. macOS 14 or later, Apple silicon and
 
 ## Install
 
-Open the DMG and drag Focusee to Applications. If the build isn't notarized, macOS blocks it the first time: try to open it once, then go to System Settings › Privacy & Security and click Open Anyway.
+Download the DMG from the [latest release](../../releases/latest), open it and drag Focusee to Applications. This version isn't notarized by Apple, so macOS blocks it the first time: try to open it once, then go to System Settings › Privacy & Security and click Open Anyway.
 
 ## Build
 
@@ -29,6 +29,8 @@ scripts/site.sh           # build/site, the landing page with the DMG
 ```
 
 `scripts/dmg.sh` explains how to sign and notarize a public release. Without a signing identity, macOS treats every rebuild as a new app and asks for Accessibility access again.
+
+Every push to `main` runs the unit tests, builds the DMG and publishes the landing page to GitHub Pages.
 
 ## How it works
 
