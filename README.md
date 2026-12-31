@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/icon.png" width="112" alt=""></p>
 <h1 align="center">Focusee</h1>
 <p align="center"><b>Your attention is limited. Spend it on one window.</b><br>A free Mac menu bar app that dims everything except the window you're using.</p>
-<p align="center"><a href="https://favouridowu02.github.io/focusee/"><b>Try it in your browser</b></a></p>
+<p align="center"><a href="https://focusee.swiftbuild.app/"><b>Try it in your browser</b></a></p>
 <p align="center"><img src="docs/demo.gif" width="820" alt="A desktop with five windows. When Focusee turns on, all but one go dark, and the bright one changes as each window is clicked."></p>
 
 - **Follows you.** The light usually moves within 50 ms of switching apps, with no flicker.
